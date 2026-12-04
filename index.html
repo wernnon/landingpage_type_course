@@ -44,13 +44,14 @@
       </nav>
 
       <div class="header-actions">
-        <button
-          type="button"
+        <a
+          href="https://go.hotmart.com/F108796379J"
+          target="_blank"
+          rel="noopener noreferrer"
           class="btn btn-primary btn-sm btn-glow btn-header-cta"
-          data-open-modal="enroll"
         >
           Quero me Inscrever
-        </button>
+        </a>
 
         <button
           type="button"
@@ -83,14 +84,15 @@
       <li><a href="#projeto" class="mobile-nav-link">Projeto Prático</a></li>
       <li><a href="#faq" class="mobile-nav-link">FAQ</a></li>
       <li>
-        <button
-          type="button"
+        <a
+          href="https://go.hotmart.com/F108796379J"
+          target="_blank"
+          rel="noopener noreferrer"
           class="btn btn-primary btn-glow"
           style="width: 100%; margin-top: 0.5rem;"
-          data-open-modal="enroll"
         >
           Quero me Inscrever
-        </button>
+        </a>
       </li>
     </ul>
   </nav>
@@ -120,8 +122,13 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#grade" class="btn btn-primary btn-lg btn-glow">
-              Acessar Grade Completa e Matricular
+            <a
+              href="https://go.hotmart.com/F108796379J"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-lg btn-glow"
+            >
+              Garantir Meu Acesso e Matricular
             </a>
             <a href="#arquitetura" class="btn btn-secondary btn-lg">
               Explorar Arquitetura do Projeto
@@ -1021,9 +1028,14 @@
                 Acesso completo ao manual, código-fonte modular e estudo de caso corporativo.
               </p>
             </div>
-            <button type="button" class="btn btn-primary btn-glow" data-open-modal="enroll">
+            <a
+              href="https://go.hotmart.com/F108796379J"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-glow"
+            >
               Garantir Minha Vaga Agora
-            </button>
+            </a>
           </div>
         </div>
       </div>
@@ -1228,9 +1240,14 @@
             Pare de improvisar código espaguete em controllers. Domine a arquitetura corporativa
             completa com Fastify, Prisma ORM, Zod, RBAC e auditoria imutável.
           </p>
-          <button type="button" class="btn btn-primary btn-lg btn-glow" data-open-modal="enroll">
+          <a
+            href="https://go.hotmart.com/F108796379J"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-lg btn-glow"
+          >
             Garantir Meu Acesso Agora
-          </button>
+          </a>
         </div>
       </div>
     </section>
@@ -1271,7 +1288,15 @@
           <ul class="footer-links">
             <li><button type="button" data-open-modal="terms">Termos de Uso</button></li>
             <li><button type="button" data-open-modal="privacy">Política de Privacidade</button></li>
-            <li><button type="button" data-open-modal="enroll">Inscrição na Turma</button></li>
+            <li>
+              <a
+                href="https://go.hotmart.com/F108796379J"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Inscrição na Turma
+              </a>
+            </li>
           </ul>
         </div>
       </div>
@@ -1284,14 +1309,14 @@
   </footer>
 
   <!-- =====================================================================
-       MODAL DE INSCRIÇÃO / INFORMAÇÕES LEGAIS
+       MODAL DE INFORMAÇÕES LEGAIS
        ===================================================================== -->
   <div
     class="modal-backdrop"
     id="app-modal"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="modal-title"
+    aria-labelledby="modal-info-title"
     aria-hidden="true"
   >
     <div class="modal-dialog">
@@ -1302,59 +1327,7 @@
         </svg>
       </button>
 
-      <div id="modal-content-enroll">
-        <span class="section-eyebrow" style="margin-bottom: 0.65rem;">Matrícula &amp; Acesso</span>
-        <h2 id="modal-title" style="font-size: 1.55rem;">Garanta seu Acesso ao Curso e Manual</h2>
-        <p style="margin-top: 0.55rem; font-size: 0.93rem;">
-          Preencha seus dados para receber o link de inscrição, o sumário técnico completo em PDF
-          e as instruções de acesso imediato aos 13 módulos.
-        </p>
-
-        <form id="enroll-form" novalidate>
-          <div class="form-group">
-            <label class="form-label" for="lead-name">Nome completo</label>
-            <input
-              type="text"
-              id="lead-name"
-              name="name"
-              class="form-control"
-              placeholder="Ex.: Mariana Souza"
-              required
-              autocomplete="name"
-            />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="lead-email">E-mail profissional</label>
-            <input
-              type="email"
-              id="lead-email"
-              name="email"
-              class="form-control"
-              placeholder="voce@empresa.com.br"
-              required
-              autocomplete="email"
-            />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="lead-level">Experiência atual com Node.js / TypeScript</label>
-            <select id="lead-level" name="level" class="form-control">
-              <option value="junior">Desenvolvedor Júnior</option>
-              <option value="pleno" selected>Desenvolvedor Pleno</option>
-              <option value="senior">Tech Lead / Arquiteto</option>
-            </select>
-          </div>
-
-          <div class="form-feedback" id="enroll-feedback" role="status" aria-live="polite"></div>
-
-          <button type="submit" class="btn btn-primary btn-glow" style="width: 100%; margin-top: 1.25rem;">
-            Confirmar Pré-Inscrição
-          </button>
-        </form>
-      </div>
-
-      <div id="modal-content-info" hidden>
+      <div id="modal-content-info">
         <span class="section-eyebrow" style="margin-bottom: 0.65rem;">Documentação Legal</span>
         <h2 id="modal-info-title" style="font-size: 1.45rem;"></h2>
         <p id="modal-info-body" style="margin-top: 0.85rem; font-size: 0.94rem; line-height: 1.7;"></p>
