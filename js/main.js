@@ -139,18 +139,14 @@ function initScrollNavigation() {
 }
 
 /**
- * Modal acessível para pré-inscrição e documentos informativos.
+ * Modal acessível para documentos informativos (Termos e Privacidade).
  */
 function initModalController() {
   const backdrop = document.getElementById('app-modal');
   const closeBtn = document.getElementById('modal-close-btn');
-  const enrollPanel = document.getElementById('modal-content-enroll');
-  const infoPanel = document.getElementById('modal-content-info');
   const infoTitle = document.getElementById('modal-info-title');
   const infoBody = document.getElementById('modal-info-body');
   const infoOkBtn = document.getElementById('modal-info-ok');
-  const enrollForm = document.getElementById('enroll-form');
-  const feedbackEl = document.getElementById('enroll-feedback');
 
   if (!backdrop) return;
 
@@ -163,29 +159,23 @@ function initModalController() {
     },
     privacy: {
       title: 'Política de Privacidade',
-      body: 'Seus dados de pré-inscrição (nome, e-mail e nível de experiência) são utilizados exclusivamente para envio da ementa e informações da turma, em conformidade com a LGPD, sem compartilhamento com terceiros.'
+      body: 'Respeitamos sua privacidade em conformidade com a LGPD. Esta página não coleta dados pessoais diretamente; o checkout seguro é processado pela plataforma Hotmart.'
     }
   };
 
   const openModal = (mode, triggerEl) => {
-    lastTrigger = triggerEl || document.activeElement;
+    const content = LEGAL_TEXTS[mode];
+    if (!content) return;
 
-    if (mode === 'enroll') {
-      enrollPanel.hidden = false;
-      infoPanel.hidden = true;
-    } else if (LEGAL_TEXTS[mode]) {
-      enrollPanel.hidden = true;
-      infoPanel.hidden = false;
-      infoTitle.textContent = LEGAL_TEXTS[mode].title;
-      infoBody.textContent = LEGAL_TEXTS[mode].body;
-    }
+    lastTrigger = triggerEl || document.activeElement;
+    infoTitle.textContent = content.title;
+    infoBody.textContent = content.body;
 
     backdrop.classList.add('is-open');
     backdrop.setAttribute('aria-hidden', 'false');
     document.body.classList.add('no-scroll');
 
-    const firstFocus = mode === 'enroll' ? document.getElementById('lead-name') : infoOkBtn;
-    window.setTimeout(() => firstFocus?.focus(), 60);
+    window.setTimeout(() => infoOkBtn?.focus(), 60);
   };
 
   const closeModal = () => {
@@ -195,7 +185,7 @@ function initModalController() {
     lastTrigger?.focus();
   };
 
-  // Event Delegation para todos os gatilhos de abertura do modal
+  // Event Delegation para gatilhos do modal
   document.addEventListener('click', (event) => {
     const trigger = event.target.closest('[data-open-modal]');
     if (trigger) {
@@ -216,27 +206,6 @@ function initModalController() {
     if (event.key === 'Escape' && backdrop.classList.contains('is-open')) {
       closeModal();
     }
-  });
-
-  enrollForm?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    if (!feedbackEl) return;
-
-    const name = document.getElementById('lead-name')?.value.trim() || '';
-    const email = document.getElementById('lead-email')?.value.trim() || '';
-    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-    feedbackEl.className = 'form-feedback is-visible';
-
-    if (name.length < 2 || !emailValid) {
-      feedbackEl.classList.add('form-feedback--error');
-      feedbackEl.textContent = 'Por favor, informe seu nome completo e um e-mail válido.';
-      return;
-    }
-
-    feedbackEl.classList.add('form-feedback--success');
-    feedbackEl.textContent = `Pré-inscrição confirmada para ${name}! Enviamos os detalhes da turma e o roteiro dos 13 módulos para ${email}.`;
-    enrollForm.reset();
   });
 }
 
