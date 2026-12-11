@@ -55,21 +55,23 @@ function initHeroCodePreview() {
     }
   };
 
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   let typingTimer = null;
+  let activeSnippetKey = 'fastify';
 
   const renderCodeWithLineStream = (key) => {
     const snippet = HERO_SNIPPETS[key];
     if (!snippet) return;
+    activeSnippetKey = key;
 
-    if (typingTimer) {
+    if (typingTimer !== null) {
       window.clearInterval(typingTimer);
       typingTimer = null;
     }
 
     if (statusEl) statusEl.textContent = snippet.status;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
+    if (motionPreference.matches) {
       codeOutput.innerHTML = `<pre><code>${snippet.lines.join('\n')}<span class="typing-cursor" aria-hidden="true"></span></code></pre>`;
       return;
     }
@@ -90,6 +92,15 @@ function initHeroCodePreview() {
       }
     }, 55);
   };
+
+  motionPreference.addEventListener('change', (event) => {
+    if (!event.matches || typingTimer === null) return;
+
+    window.clearInterval(typingTimer);
+    typingTimer = null;
+    const snippet = HERO_SNIPPETS[activeSnippetKey];
+    codeOutput.innerHTML = `<pre><code>${snippet.lines.join('\n')}<span class="typing-cursor" aria-hidden="true"></span></code></pre>`;
+  });
 
   tabsContainer.addEventListener('click', (event) => {
     const tab = event.target.closest('.window-tab');

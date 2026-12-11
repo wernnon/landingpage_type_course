@@ -5,12 +5,12 @@
 :root {
   /* Cores Principais */
   --bg-primary: #0a0e17;
-  --bg-secondary: #111827;
-  --bg-tertiary: #1f2937;
-  --bg-surface: rgba(31, 41, 55, 0.6);
-  --bg-surface-strong: rgba(17, 24, 39, 0.88);
-  --border-color: #374151;
-  --border-subtle: rgba(55, 65, 81, 0.55);
+  --bg-secondary: #111a2b;
+  --bg-tertiary: #202c41;
+  --bg-surface: rgba(32, 44, 65, 0.6);
+  --bg-surface-strong: rgba(17, 26, 43, 0.88);
+  --border-color: #394a64;
+  --border-subtle: rgba(57, 74, 100, 0.55);
   --border-focus: #3b82f6;
 
   /* Cores de Destaque */
@@ -33,8 +33,8 @@
 
   /* Tipografia */
   --text-primary: #f9fafb;
-  --text-secondary: #9ca3af;
-  --text-muted: #6b7280;
+  --text-secondary: #a2aec2;
+  --text-muted: #78869d;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 

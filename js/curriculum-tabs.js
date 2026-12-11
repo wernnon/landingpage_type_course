@@ -23,7 +23,7 @@ export function initCurriculumTabs() {
     if (!toggleAllBtn) return;
     const visible = getVisibleItems();
     const allOpen = visible.length > 0 && visible.every((item) => item.classList.contains('is-open'));
-    toggleAllBtn.textContent = allOpen ? 'Recolher Visíveis' : 'Expandir Visíveis';
+    toggleAllBtn.textContent = allOpen ? 'Recolher visíveis' : 'Expandir visíveis';
   };
 
   const applyPhaseFilter = (phase) => {

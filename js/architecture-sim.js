@@ -136,6 +136,16 @@ export function initArchitectureSimulator() {
     }
   };
 
+  const transitionToStage = (index) => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion || typeof document.startViewTransition !== 'function') {
+      renderStage(index);
+      return;
+    }
+
+    document.startViewTransition(() => renderStage(index));
+  };
+
   // Event Delegation nos botões das camadas
   const stepsContainer = container.querySelector('.sim-steps');
   if (stepsContainer) {
@@ -144,13 +154,13 @@ export function initArchitectureSimulator() {
       if (!btn) return;
       const stepIndex = Number(btn.dataset.simStep);
       if (!Number.isNaN(stepIndex)) {
-        renderStage(stepIndex);
+        transitionToStage(stepIndex);
       }
     });
   }
 
-  prevBtn?.addEventListener('click', () => renderStage(currentIndex - 1));
-  nextBtn?.addEventListener('click', () => renderStage(currentIndex + 1));
+  prevBtn?.addEventListener('click', () => transitionToStage(currentIndex - 1));
+  nextBtn?.addEventListener('click', () => transitionToStage(currentIndex + 1));
 
   renderStage(0);
 }
